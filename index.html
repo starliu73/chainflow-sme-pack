@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChainFlow 15 · 中小企业 AI 供应链降本标准包</title>
+<meta name="description" content="两张 Excel 起步，90 天算清一笔账。面向中小企业的 AI 供应链降本标准产品，14 天出诊断，交付可直接导入 ERP 的参数建议表。">
+<style>
+:root{
+  --bg:#0A0E14; --bg2:#0D131C; --card:#141C27; --card2:#182330;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --text:#E9EFF6; --muted:#8B99AB; --dim:#5F6D7E;
+  --accent:#00D4FF; --accent-soft:rgba(0,212,255,.11); --accent-line:rgba(0,212,255,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+.hl{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:500;text-transform:uppercase}
+h1{font-size:44px;line-height:1.28;font-weight:600;letter-spacing:-.01em}
+h2{font-size:28px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600}
+p{font-size:15px;color:var(--muted)}
+.sec{padding:88px 0;border-top:1px solid var(--line)}
+.sec-head{max-width:680px;margin-bottom:40px}
+.sec-head h2{margin:12px 0 12px}
+.lead{font-size:16px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,14,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:28px}
+.brand{font-size:16px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:13px;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap;border:1px solid var(--line2);color:var(--text);background:transparent;cursor:pointer;transition:.18s}
+.btn:hover{border-color:var(--accent-line);color:var(--accent)}
+.btn-primary{background:var(--accent);color:#04121A;border-color:var(--accent);font-weight:600}
+.btn-primary:hover{background:#5CE4FF;color:#04121A;border-color:#5CE4FF}
+.btn-sm{padding:9px 16px;font-size:13px}
+.hero{padding:82px 0 76px;background:radial-gradient(ellipse 70% 60% at 80% 0%,rgba(0,212,255,.07),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{margin:18px 0 20px}
+.hero-desc{font-size:17px;color:var(--muted);max-width:520px}
+.hero-desc strong{color:var(--text);font-weight:500}
+.hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:36px;margin-top:46px;padding-top:28px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:26px;font-weight:600;color:var(--text);line-height:1.2}
+.stat b em{font-style:normal;color:var(--accent)}
+.stat span{font-size:12px;color:var(--dim)}
+.calc{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:26px}
+.calc-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.calc-head h3{font-size:16px}
+.calc-head span{font-size:11px;color:var(--dim)}
+.calc-sub{font-size:12px;color:var(--dim);margin-bottom:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;color:var(--muted);line-height:1.4}
+.input-box{display:flex;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:0 10px;transition:.18s}
+.input-box:focus-within{border-color:var(--accent-line)}
+.input-box input{width:100%;background:transparent;border:0;outline:0;color:var(--text);font-size:15px;font-family:inherit;padding:9px 0;font-variant-numeric:tabular-nums}
+.input-box input::-webkit-outer-spin-button,.input-box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.input-box input[type=number]{-moz-appearance:textfield}
+.input-box i{font-style:normal;font-size:11px;color:var(--dim);white-space:nowrap;margin-left:6px}
+.result{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.result-label{font-size:12px;color:var(--muted)}
+.result-main{display:flex;align-items:baseline;gap:10px;margin:4px 0 2px;flex-wrap:wrap}
+.result-main b{font-size:36px;font-weight:600;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.result-main small{font-size:14px;color:var(--muted)}
+.result-rate{font-size:13px;color:var(--muted)}
+.result-rate strong{color:var(--text);font-weight:500}
+.stack{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:18px 0 12px;background:var(--bg2)}
+.stack i{display:block;height:100%;transition:width .25s}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.disclaimer{font-size:11px;color:var(--dim);line-height:1.6;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.pain{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pain-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.pain-card .num{font-size:12px;color:var(--accent);letter-spacing:.1em}
+.pain-card h3{margin:10px 0 8px;font-size:15px}
+.pain-card p{font-size:13px;line-height:1.65}
+.flow-src{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.pill{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:6px 11px}
+.arrow{color:var(--dim);font-size:13px}
+.note-inline{font-size:13px;color:var(--muted)}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+.plan.featured{border-color:var(--accent-line);background:linear-gradient(180deg,rgba(0,212,255,.06),var(--card) 42%)}
+.plan-tag{font-size:11px;color:var(--accent);letter-spacing:.1em;height:18px}
+.plan h3{font-size:19px;margin:6px 0 4px}
+.plan .for{font-size:12px;color:var(--dim);min-height:36px}
+.price{font-size:30px;font-weight:600;margin:16px 0 2px;font-variant-numeric:tabular-nums}
+.price small{font-size:13px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;margin:20px 0 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+.plan li{font-size:13px;color:var(--muted);padding-left:18px;position:relative;line-height:1.55}
+.plan li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.7}
+.plan li.off{color:var(--dim)}
+.plan li.off::before{background:var(--dim);opacity:.45}
+.plan .btn{width:100%}
+.deliver{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.dcard{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:20px 16px}
+.dcard b{display:block;font-size:12px;color:var(--accent);margin-bottom:10px}
+.dcard h3{font-size:14px;margin-bottom:6px}
+.dcard p{font-size:12px;line-height:1.6}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:8px}
+.tstep{position:relative;padding:26px 16px 0 0}
+.tstep::before{content:"";position:absolute;top:5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,212,255,.12)}
+.tstep::after{content:"";position:absolute;top:9px;left:13px;right:0;height:1px;background:var(--line2)}
+.tstep:last-child::after{display:none}
+.tstep .when{font-size:11px;color:var(--accent);letter-spacing:.06em}
+.tstep h3{font-size:14px;margin:8px 0 6px}
+.tstep p{font-size:12px;line-height:1.6}
+.boundary{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.bbox.yes{border-color:rgba(0,212,255,.22)}
+.bbox h3{margin-bottom:14px}
+.bbox ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.bbox li{font-size:13px;color:var(--muted);padding-left:20px;position:relative}
+.bbox.yes li::before{content:"+" ;position:absolute;left:0;color:var(--accent);font-weight:600}
+.bbox.no li::before{content:"−";position:absolute;left:0;color:#E2756C;font-weight:600}
+.quote{background:var(--accent-soft);border-left:2px solid var(--accent);border-radius:0 10px 10px 0;padding:20px 24px;margin-top:20px}
+.quote p{color:var(--text);font-size:14px;line-height:1.8}
+.quote small{display:block;margin-top:10px;font-size:12px;color:var(--dim)}
+.faq{display:flex;flex-direction:column;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+summary{cursor:pointer;font-size:14px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:18px;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{margin-top:12px;font-size:13px;line-height:1.75}
+.cta{background:radial-gradient(ellipse 60% 100% at 50% 100%,rgba(0,212,255,.10),transparent 70%);border-top:1px solid var(--line);padding:80px 0;text-align:center}
+.cta h2{margin:14px 0 14px}
+.cta p{max-width:560px;margin:0 auto 28px}
+.cta-box{display:inline-flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:14px 20px;margin-top:22px;font-size:13px;color:var(--muted)}
+.cta-box b{color:var(--accent);font-size:15px;letter-spacing:.06em}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .pain,.deliver{grid-template-columns:repeat(2,1fr)}
+  .pricing{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr;gap:12px 0}
+  .tstep::after{display:none}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  h1{font-size:32px} h2{font-size:23px}
+  .wrap,.nav-in{padding-left:18px;padding-right:18px}
+  .sec{padding:60px 0}
+  .hero{padding:56px 0}
+  .hero-stats{gap:20px;flex-wrap:wrap}
+  .fields,.pain,.deliver,.boundary,.timeline{grid-template-columns:1fr}
+  .calc{padding:20px}
+  .result-main b{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">Chain<span>Flow</span> 15</div>
+    <div class="nav-links">
+      <a href="#why">为什么</a><a href="#calc">降本自测</a><a href="#pricing">产品与定价</a><a href="#flow">交付流程</a><a href="#boundary">边界</a>
+    </div>
+    <a href="#cta" class="btn btn-primary btn-sm">获取诊断方案</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">中小企业 AI 供应链降本 · 标准产品</div>
+      <h1>不上一套新系统，<br>也能把 <span class="hl">15%</span> 的账算清楚</h1>
+      <p class="hero-desc">大企业那套要全量数据、6–12 个月实施、百万预算。<strong>中小企业不需要。</strong>两张导出的 Excel 起步，14 天给你一份可复核的基线，90 天给你一张能直接导进 ERP 的参数表。</p>
+      <div class="hero-cta">
+        <a href="#calc" class="btn btn-primary">60 秒算算你能省多少</a>
+        <a href="#pricing" class="btn">看产品与定价</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b><em>2</em> 份表</b><span>标准输入，不做数据治理</span></div>
+        <div class="stat"><b><em>14</em> 天</b><span>出基线盘与机会图谱</span></div>
+        <div class="stat"><b><em>0</em> 套</b><span>需要长期登录的新系统</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="calc">
+      <div class="calc-head"><h3>60 秒降本自测</h3><span>示意测算 · 非效果承诺</span></div>
+      <div class="calc-sub">填 5 个数，按公开基准的保守下沿估算机会区间</div>
+      <div class="fields">
+        <div class="field"><label for="inv">平均库存金额</label><div class="input-box"><input id="inv" type="number" min="0" step="50" value="2000"><i>万元</i></div></div>
+        <div class="field"><label for="freight">年运输 / 配送费</label><div class="input-box"><input id="freight" type="number" min="0" step="20" value="600"><i>万元</i></div></div>
+        <div class="field"><label for="labor">计划 + 仓储人力支出</label><div class="input-box"><input id="labor" type="number" min="0" step="20" value="300"><i>万元</i></div></div>
+        <div class="field"><label for="expedite">加急运费 + 缺货损失</label><div class="input-box"><input id="expedite" type="number" min="0" step="10" value="100"><i>万元</i></div></div>
+        <div class="field full"><label for="purchase">年采购相关运营支出</label><div class="input-box"><input id="purchase" type="number" min="0" step="20" value="300"><i>万元</i></div></div>
+      </div>
+      <div class="result">
+        <div class="result-label">预计年度可节约机会</div>
+        <div class="result-main"><b id="saving">280</b><small>万元 / 年</small></div>
+        <div class="result-rate">约相当于供应链运营成本的 <strong id="rate">15.6%</strong> <span id="totalHint">（总成本约 1,800 万元）</span></div>
+        <div class="stack" id="stack"></div>
+        <div class="legend" id="legend"></div>
+        <div class="disclaimer">口径：库存持有成本按库存金额 25%/年计；节约率取库存 −25%、运输 −10%、人力 −15%、加急与缺货 −35%、采购 −5%（公开基准保守下沿）。<b style="color:#8B99AB;font-weight:500">15% 是麦肯锡给出的行业区间下沿，不是效果承诺</b>；实际以贵司基线盘点为准。加急/缺货一项请按自身基线校准。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">产品逻辑</div>
+      <h2>中小企业缺的不是系统，是<span class="hl">敢改的参数</span></h2>
+      <p class="lead">压了一堆货，同时还在缺货，还总在付加急运费——这三件事通常同时发生，根源是安全库存公式、再订货点和批量规则上线那年配好之后再没动过。</p>
+    </div>
+    <div class="pain">
+      <div class="pain-card"><div class="num">01 / 输入</div><h3>数据就两张表</h3><p>销售订单 + 出入库流水，近 12–24 个月，按模板导出即可。不接主数据治理，不接系统对接。</p></div>
+      <div class="pain-card"><div class="num">02 / 诊断</div><h3>先把基线刻下来</h3><p>预测误差、缺货率、周转天数、呆滞占比、加急运费占比。没有基线，所有成果都是口径游戏。</p></div>
+      <div class="pain-card"><div class="num">03 / 交付</div><h3>参数表，不是平台</h3><p>SKU × 仓粒度的安全库存、再订货点、批量建议，格式对齐用友 / 金蝶 / SAP B1 导入模板。</p></div>
+      <div class="pain-card"><div class="num">04 / 验证</div><h3>90 天后看对照</h3><p>小范围放行、保留人工否决权、跑对照组，用真实差额说话，不用采用率或上线数交差。</p></div>
+    </div>
+    <div class="flow-src">
+      <span class="pill">sales_order.csv</span><span class="pill">inventory_movement.csv</span>
+      <span class="arrow">→</span><span class="pill" style="border-style:dashed">purchase_order.csv 可选</span>
+      <span class="arrow">→</span><span class="note-inline">固定五件套报告 + ERP 参数建议表</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">标准 SKU</div>
+      <h2>价格写死，交付写死，<span class="hl">边界也写死</span></h2>
+      <p class="lead">标准产品成立的前提是四件事固定：输入、输出、周期、边界。任何一条松了，就会退化回定制项目。</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <div class="plan-tag">获客品</div><h3>D1 诊断版</h3>
+        <div class="for">想知道自己到底有没有得省</div>
+        <div class="price">¥9,800 <small>/ 次</small></div>
+        <ul>
+          <li>14 天交付，两份表起步</li>
+          <li>数据体检报告</li>
+          <li>基线盘（6 项核心指标）</li>
+          <li>降本机会图谱（三档测算）</li>
+          <li>1 次诊断会</li>
+          <li class="off">不含参数建议表与影子运行</li>
+        </ul>
+        <a href="#cta" class="btn">30 天内可补差价升 S1</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-tag">主推 · 利润主体</div><h3>S1 标准版</h3>
+        <div class="for">年营收 5,000 万–3 亿，1–3 个仓</div>
+        <div class="price">¥48,000 <small>/ 年</small></div>
+        <ul>
+          <li>D1 全部内容</li>
+          <li>完整五件套交付</li>
+          <li>参数建议表：1 仓 / 200 SKU</li>
+          <li>影子运行 + 90 天上线陪跑</li>
+          <li>月度复盘与参数重估</li>
+          <li>ERP 导入模板（用友/金蝶/SAP B1）</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">申请适配评估</a>
+      </div>
+      <div class="plan">
+        <div class="plan-tag">复杂场景</div><h3>P1 陪跑版</h3>
+        <div class="for">多仓多品类，要同时拉动采购与运输</div>
+        <div class="price">¥98,000 <small>/ 年</small></div>
+        <ul>
+          <li>S1 全部内容</li>
+          <li>参数建议表：3 仓 / 800 SKU</li>
+          <li>采购与运输两个杠杆纳入</li>
+          <li>供应商提前期分析</li>
+          <li>月度 + 季度经营复盘</li>
+          <li>扩范围按标准报价单追加</li>
+        </ul>
+        <a href="#cta" class="btn">预约沟通</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="deliver">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">固定交付物</div>
+      <h2>五件套，每个客户<span class="hl">一模一样</span></h2>
+      <p class="lead">1/2/3 由脚本自动生成，4 自动生成 + 顾问校准，5 是固定模板。人工只花在解读和校准上——这是标准产品能成立的原因。</p>
+    </div>
+    <div class="deliver">
+      <div class="dcard"><b>01</b><h3>数据体检报告</h3><p>完整率、日期连续性、SKU 编码一致性、异常单据。不合格直接退回，不带病往下跑。</p></div>
+      <div class="dcard"><b>02</b><h3>基线盘</h3><p>WAPE、缺货率、周转天数、呆滞占比、加急运费占比、拉数工时。唯一对照口径。</p></div>
+      <div class="dcard"><b>03</b><h3>机会图谱</h3><p>四杠杆 × 保守/中性/乐观，逐条标注公开基准与来源，可复核。</p></div>
+      <div class="dcard"><b>04</b><h3>参数建议表</h3><p>SKU × 仓的安全库存、再订货点、批量，可直接导入 ERP。</p></div>
+      <div class="dcard"><b>05</b><h3>行动清单</h3><p>90 天周级任务 + 月度复盘模板：谁、第几周、改哪个参数、看哪个指标。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">标准 SOP</div>
+      <h2>90 天，每一步都有<span class="hl">准入门槛</span></h2>
+      <p class="lead">门槛不是流程装饰：体检不过就退回补数据，采纳率不到 60% 就先解决信任问题，不硬推上线。</p>
+    </div>
+    <div class="timeline">
+      <div class="tstep"><div class="when">T+0 ~ T+7</div><h3>收数与体检</h3><p>8 题准入问卷 → NDA → 收两份表 → 跑数据体检。不合格即退回。</p></div>
+      <div class="tstep"><div class="when">T+8 ~ T+14</div><h3>诊断</h3><p>基线盘 + 机会图谱 → 诊断会。<b style="color:#00D4FF;font-weight:500">D1 在此交付</b>，客户决定升级或终止。</p></div>
+      <div class="tstep"><div class="when">T+15 ~ T+45</div><h3>影子运行</h3><p>只出建议不落单，计划员逐条标采纳/驳回 + 原因，建立反馈闭环。</p></div>
+      <div class="tstep"><div class="when">T+46 ~ T+90</div><h3>小范围上线</h3><p>1 仓 / 200 SKU 放行，保留人工否决权，跑对照组，出首份对照报告。</p></div>
+      <div class="tstep"><div class="when">第 4–12 月</div><h3>运营与扩围</h3><p>月度复盘、参数重估、扩 SKU / 扩仓按标准报价单追加。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="boundary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">边界与合规</div>
+      <h2>先说清楚<span class="hl">不做什么</span></h2>
+      <p class="lead">筛掉不合适的客户，是标准产品能保持服务质量的第一个动作。售前用一张 8 题问卷自动判定，不靠销售临场判断。</p>
+    </div>
+    <div class="boundary">
+      <div class="bbox yes"><h3>适合</h3><ul>
+        <li>年营收 5,000 万–5 亿的制造 / 品牌 / 分销企业</li>
+        <li>SKU 200–3,000，仓库 1–5 个</li>
+        <li>有 ERP，能导出销售订单与出入库流水（≥12 个月）</li>
+        <li>库存周转偏慢，或常年付加急运费</li>
+        <li>老板或供应链负责人能直接拍板</li>
+      </ul></div>
+      <div class="bbox no"><h3>不接</h3><ul>
+        <li>ERP 实施与二次开发、自研系统对接</li>
+        <li>主数据治理工程（编码完全无法对齐另立项）</li>
+        <li>硬件、AGV、WMS 采购与驻场</li>
+        <li>全渠道全品类一次性上线、定制报表开发</li>
+        <li>要求「保证降 15%」才签约</li>
+      </ul></div>
+    </div>
+    <div class="quote">
+      <p>「15% 是麦肯锡给出的行业区间下沿，不是我们的效果承诺。我们承诺的是三件可核对的事：一份可复算的基线、一张逐条标了来源的机会图谱、一份 90 天后能对照的差额报告。」</p>
+      <small>对外统一口径 · 需写入合同 · 客户原始数据签署 NDA 后处理，报告脱敏</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">常见问题</div><h2>先回答你最可能问的</h2></div>
+    <div class="faq">
+      <details open><summary>我们没有专职需求计划员，能用吗？</summary><p>能，这正是标准包的设计前提。参数建议表的使用者是仓库主管或老板本人，不需要新增岗位。影子运行阶段的价值就是让实际拍板的人建立对建议的信任。</p></details>
+      <details><summary>数据很乱怎么办？</summary><p>先跑数据体检，不合格会明确告诉你补哪些字段、哪段时间的数据，不收着钱硬做。跨系统 SKU 编码完全对不齐的，属于主数据治理，另立项，不塞进标准包。</p></details>
+      <details><summary>多久能见效？</summary><p>14 天看到基线盘与机会图谱，90 天看到第一份对照报告。财务口径全面转正通常更久——行业里成熟部署的中位回本期约 14 个月，加上实施期，常在 20–26 个月。这点我们提前说。</p></details>
+      <details><summary>为什么交付的是参数表，不是一套软件？</summary><p>因为省钱的不是软件，是补货参数终于敢改了。中小企业不需要再多一个要登录、要维护、要培训的系统；需要的是把算出来的决策送回现有的 ERP 里。</p></details>
+      <details><summary>和公众号那篇《帮你省下 15% 的，从来不是 AI》什么关系？</summary><p>那篇讲的是降本的钱到底从哪来、为什么多数企业只拿到 3–5%；这个产品是把里面的方法论压缩成中小企业买得起、两周能启动、交付不依赖顾问个人的固定动作。自测器与文章共用同一套基准口径。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="eyebrow">下一步</div>
+    <h2>先算清楚，再决定买不买</h2>
+    <p>8 题适配问卷 + 两份导出的表，14 天后你会拿到一份可复算的基线盘和一张逐条标了来源的机会图谱。不合适我们会直接说不合适。</p>
+    <a href="#calc" class="btn btn-primary">回到自测器</a>
+    <div class="cta-box"><span>公众号后台回复</span><b>15</b><span>获取适配问卷与数据模板</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
+    <span>ChainFlow 15 · 中小企业 AI 供应链降本标准包 · 产品定义 v1.0</span>
+    <span>页面数字为示意测算，非效果承诺 · 基准数据来源见产品定义文档</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items = [
+    {id:'inv',      label:'库存持有', factor:0.25, rate:0.25, color:'#00D4FF'},
+    {id:'freight',  label:'运输配送', factor:1,    rate:0.10, color:'#4E9ED8'},
+    {id:'labor',    label:'计划人力', factor:1,    rate:0.15, color:'#3C7FA8'},
+    {id:'expedite', label:'加急缺货', factor:1,    rate:0.35, color:'#2F6683'},
+    {id:'purchase', label:'采购支出', factor:1,    rate:0.05, color:'#274F6B'}
+  ];
+  var fmt = function(n){ return Math.round(n).toLocaleString('zh-CN'); };
+  var stack = document.getElementById('stack');
+  var legend = document.getElementById('legend');
+  items.forEach(function(it){
+    var seg = document.createElement('i');
+    seg.style.background = it.color;
+    stack.appendChild(seg);
+    var tag = document.createElement('span');
+    tag.innerHTML = '<i class="dot" style="background:'+it.color+'"></i>' + it.label + ' <b data-v="'+it.id+'" style="font-weight:500;color:#E9EFF6"></b>';
+    legend.appendChild(tag);
+  });
+  function calc(){
+    var vals = {}, parts = [], total = 0, saving = 0;
+    items.forEach(function(it){
+      var raw = parseFloat(document.getElementById(it.id).value);
+      var base = (isNaN(raw) || raw < 0 ? 0 : raw) * it.factor;
+      var save = base * it.rate;
+      vals[it.id] = base;
+      total += base;
+      saving += save;
+      parts.push(save);
+    });
+    document.getElementById('saving').textContent = fmt(saving);
+    document.getElementById('rate').textContent = (total > 0 ? (saving/total*100).toFixed(1) : '0.0') + '%';
+    document.getElementById('totalHint').textContent = '（总成本约 ' + fmt(total) + ' 万元）';
+    Array.prototype.forEach.call(stack.children, function(seg, i){
+      seg.style.width = (saving > 0 ? parts[i]/saving*100 : 0) + '%';
+      seg.title = items[i].label + '：约 ' + fmt(parts[i]) + ' 万元';
+    });
+    Array.prototype.forEach.call(legend.querySelectorAll('[data-v]'), function(el, i){
+      el.textContent = fmt(parts[i]);
+    });
+  }
+  items.forEach(function(it){ document.getElementById(it.id).addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
